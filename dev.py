@@ -1,4 +1,5 @@
 """Run the API on this computer: python dev.py"""
+import os
 import secrets
 
 from dotenv import load_dotenv
@@ -18,6 +19,8 @@ def local_secret() -> str:
 
 if __name__ == "__main__":
     load_dotenv(ROOT / ".env")
+    # DATABASE_URL is the live database, so it is ignored here: the test account must never reach it.
+    os.environ["DATABASE_URL"] = os.environ.get("DEV_DATABASE_URL", "")
     app = create_app({"SECRET_KEY": local_secret(), "PUBLIC_URL": "http://localhost:5173", "DEV_LOGIN": True})
     with app.app_context():
         upgrade()
