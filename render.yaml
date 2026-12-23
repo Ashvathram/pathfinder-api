@@ -4,6 +4,7 @@ services:
     name: pathfinder-api-ashvathram
     runtime: python
     plan: free
+    region: singapore # Same place as the database, so each request stays quick.
     buildCommand: pip install -r requirements.txt
     startCommand: flask --app wsgi db upgrade && gunicorn wsgi:app --workers 1 --threads 4
     healthCheckPath: /api/health
