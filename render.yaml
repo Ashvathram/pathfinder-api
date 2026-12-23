@@ -1,0 +1,21 @@
+# The API on Render's free plan. The database lives on Neon, whose free plan does not expire.
+services:
+  - type: web
+    name: pathfinder-api-ashvathram
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: flask --app wsgi db upgrade && gunicorn wsgi:app --workers 1 --threads 4
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      # Render asks for these; none belong in this file.
+      - key: PUBLIC_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false

@@ -28,6 +28,8 @@ def create_app(overrides: dict | None = None) -> Flask:
     app.config.update(
         SECRET_KEY=env.get("SECRET_KEY"),
         SQLALCHEMY_DATABASE_URI=_database_url(env.get("DATABASE_URL", "sqlite:///pathfinder.db")),
+        # Hosted databases sleep when idle; check a connection still works before using it.
+        SQLALCHEMY_ENGINE_OPTIONS={"pool_pre_ping": True},
         PUBLIC_URL=env.get("PUBLIC_URL", ""),
         GITHUB_CLIENT_ID=env.get("GITHUB_CLIENT_ID"),
         GITHUB_CLIENT_SECRET=env.get("GITHUB_CLIENT_SECRET"),

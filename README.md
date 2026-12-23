@@ -18,7 +18,14 @@ To try real GitHub sign-in, register an OAuth app at github.com/settings/develop
 
 ## In production
 
-`gunicorn wsgi:app` serves both the API and the built web app, so everything lives on one site. Run `flask --app wsgi db upgrade` before each release. It won't start without `SECRET_KEY` and an `https://` `PUBLIC_URL`; `.env.example` lists every setting.
+The web app is a static site that passes `/api` on to this server, so both share one address and the map works even while the API sleeps.
+
+1. Create a free Postgres database on Neon and copy its connection string.
+2. On Render, make a Blueprint from this repository. `render.yaml` describes the service, and Render asks for the settings.
+3. Do the same with the web app's repository. If Render changes this service's address, update it in that repository's `render.yaml`.
+4. Register a second GitHub OAuth app whose callback URL is the web app's address followed by `/api/auth/callback`.
+
+Database changes are applied each time the server starts. `gunicorn wsgi:app` can also serve the built web app itself, if `WEB_DIST` points to it. It won't start without `SECRET_KEY` and an `https://` `PUBLIC_URL`; `.env.example` lists every setting.
 
 ## What is stored
 
