@@ -1,6 +1,6 @@
 # PathFinder API
 
-Accounts, run history, saved maps and the daily map for [PathFinder](../pathfinder-frontend). The web app works without it; signing in only adds places to keep things.
+Accounts, run history, saved maps and the daily map for [PathFinder](https://github.com/Ashvathram/PathFinder). The web app works without it; signing in only adds places to keep things.
 
 ## Run it
 
