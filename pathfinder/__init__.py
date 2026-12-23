@@ -23,7 +23,8 @@ def _database_url(url: str) -> str:
 
 def create_app(overrides: dict | None = None) -> Flask:
     app = Flask(__name__, static_folder=None, instance_path=str(ROOT / "instance"))
-    env = os.environ
+    # A setting left blank, as in .env.example, counts as not set.
+    env = {key: value for key, value in os.environ.items() if value.strip()}
     app.config.update(
         SECRET_KEY=env.get("SECRET_KEY"),
         SQLALCHEMY_DATABASE_URI=_database_url(env.get("DATABASE_URL", "sqlite:///pathfinder.db")),

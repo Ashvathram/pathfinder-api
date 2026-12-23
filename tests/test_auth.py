@@ -134,3 +134,11 @@ def test_it_serves_the_web_app_and_nothing_outside_it(app, tmp_path):
     assert client.get("/../wsgi.py").status_code == 404
     assert client.get("/%2e%2e/wsgi.py").status_code == 404
     assert client.get("/api/nope").status_code == 404
+
+
+def test_blank_settings_count_as_unset(monkeypatch):
+    for key in ("DATABASE_URL", "WEB_DIST", "GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET"):
+        monkeypatch.setenv(key, "")
+    config = create_app({"SECRET_KEY": "x" * 40, "PUBLIC_URL": "https://example.com"}).config
+    assert config["SQLALCHEMY_DATABASE_URI"] == "sqlite:///pathfinder.db"
+    assert config["WEB_DIST"] and config["GITHUB_CLIENT_ID"] is None
